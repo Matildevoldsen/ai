@@ -7,9 +7,11 @@ enum Lab: string
     case Anthropic = 'anthropic';
     case Azure = 'azure';
     case Bedrock = 'bedrock';
+    case Cerebras = 'cerebras';
     case Cohere = 'cohere';
     case DeepSeek = 'deepseek';
     case ElevenLabs = 'eleven';
+    case Fireworks = 'fireworks';
     case Gemini = 'gemini';
     case Groq = 'groq';
     case Jina = 'jina';

@@ -75,6 +75,12 @@ return [
             'use_default_credential_provider' => env('AWS_USE_DEFAULT_CREDENTIALS', true),
         ],
 
+        'cerebras' => [
+            'driver' => 'cerebras',
+            'key' => env('CEREBRAS_API_KEY'),
+            'url' => env('CEREBRAS_URL', 'https://api.cerebras.ai/v1'),
+        ],
+
         'cohere' => [
             'driver' => 'cohere',
             'key' => env('COHERE_API_KEY'),
@@ -89,6 +95,12 @@ return [
         'eleven' => [
             'driver' => 'eleven',
             'key' => env('ELEVENLABS_API_KEY'),
+        ],
+
+        'fireworks' => [
+            'driver' => 'fireworks',
+            'key' => env('FIREWORKS_API_KEY'),
+            'url' => env('FIREWORKS_URL', 'https://api.fireworks.ai/inference/v1'),
         ],
 
         'gemini' => [

@@ -1,9 +1,11 @@
 <?php
 
-dataset('text-providers', ['anthropic', 'gemini', 'groq', 'openai']);
+dataset('text-providers', ['anthropic', 'cerebras', 'fireworks', 'gemini', 'groq', 'openai']);
 
 dataset('providers-with-urls', [
     'anthropic' => ['anthropic', 'api.anthropic.com'],
+    'cerebras' => ['cerebras', 'api.cerebras.ai'],
+    'fireworks' => ['fireworks', 'api.fireworks.ai'],
     'gemini' => ['gemini', 'generativelanguage.googleapis.com'],
     'groq' => ['groq', 'api.groq.com'],
     'openai' => ['openai', 'api.openai.com'],

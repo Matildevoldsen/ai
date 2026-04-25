@@ -13,6 +13,7 @@ use Laravel\Ai\Console\Commands\MakeToolCommand;
 use Laravel\Ai\Contracts\ConversationStore;
 use Laravel\Ai\Enums\Lab;
 use Laravel\Ai\Storage\DatabaseConversationStore;
+use Prism\Prism\PrismManager;
 
 class AiServiceProvider extends ServiceProvider
 {
@@ -23,6 +24,7 @@ class AiServiceProvider extends ServiceProvider
     {
         $this->app->scoped(AiManager::class, fn ($app): AiManager => new AiManager($app));
         $this->app->singleton(ConversationStore::class, DatabaseConversationStore::class);
+        $this->app->singleton('prism-manager', fn (): PrismManager => new PrismManager());
 
         $this->mergeConfigFrom(__DIR__.'/../config/ai.php', 'ai');
     }

@@ -20,9 +20,11 @@ use Laravel\Ai\Gateway\OpenAi\OpenAiGateway;
 use Laravel\Ai\Providers\AnthropicProvider;
 use Laravel\Ai\Providers\AzureOpenAiProvider;
 use Laravel\Ai\Providers\BedrockProvider;
+use Laravel\Ai\Providers\CerebrasProvider;
 use Laravel\Ai\Providers\CohereProvider;
 use Laravel\Ai\Providers\DeepSeekProvider;
 use Laravel\Ai\Providers\ElevenLabsProvider;
+use Laravel\Ai\Providers\FireworksProvider;
 use Laravel\Ai\Providers\GeminiProvider;
 use Laravel\Ai\Providers\GroqProvider;
 use Laravel\Ai\Providers\JinaProvider;
@@ -312,6 +314,17 @@ class AiManager extends MultipleInstanceManager
     }
 
     /**
+     * Create a Cerebras powered instance.
+     */
+    public function createCerebrasDriver(array $config): CerebrasProvider
+    {
+        return new CerebrasProvider(
+            $config,
+            $this->app->make(Dispatcher::class)
+        );
+    }
+
+    /**
      * Create a Cohere powered instance.
      */
     public function createCohereDriver(array $config): CohereProvider
@@ -339,6 +352,17 @@ class AiManager extends MultipleInstanceManager
     public function createElevenDriver(array $config): ElevenLabsProvider
     {
         return new ElevenLabsProvider(
+            $config,
+            $this->app->make(Dispatcher::class)
+        );
+    }
+
+    /**
+     * Create a Fireworks powered instance.
+     */
+    public function createFireworksDriver(array $config): FireworksProvider
+    {
+        return new FireworksProvider(
             $config,
             $this->app->make(Dispatcher::class)
         );
