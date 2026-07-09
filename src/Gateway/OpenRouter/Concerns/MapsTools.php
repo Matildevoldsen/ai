@@ -7,6 +7,7 @@ use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\ObjectSchema;
 use Laravel\Ai\Providers\Tools\ProviderTool;
 use RuntimeException;
+use Laravel\Ai\Tools\ToolNameResolver;
 
 trait MapsTools
 {
@@ -44,7 +45,7 @@ trait MapsTools
         return [
             'type' => 'function',
             'function' => [
-                'name' => class_basename($tool),
+                'name' => ToolNameResolver::resolve($tool),
                 'description' => (string) $tool->description(),
                 'parameters' => [
                     'type' => 'object',

@@ -12,6 +12,7 @@ use Laravel\Ai\Providers\Tools\FileSearch;
 use Laravel\Ai\Providers\Tools\ProviderTool;
 use Laravel\Ai\Providers\Tools\WebSearch;
 use RuntimeException;
+use Laravel\Ai\Tools\ToolNameResolver;
 
 trait MapsTools
 {
@@ -46,7 +47,7 @@ trait MapsTools
 
         return [
             'type' => 'function',
-            'name' => class_basename($tool),
+            'name' => ToolNameResolver::resolve($tool),
             'description' => (string) $tool->description(),
             'strict' => true,
             'parameters' => [

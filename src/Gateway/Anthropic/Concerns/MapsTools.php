@@ -13,6 +13,7 @@ use Laravel\Ai\Providers\Tools\WebFetch;
 use Laravel\Ai\Providers\Tools\WebSearch;
 use LogicException;
 use RuntimeException;
+use Laravel\Ai\Tools\ToolNameResolver;
 
 trait MapsTools
 {
@@ -51,7 +52,7 @@ trait MapsTools
         }
 
         return [
-            'name' => class_basename($tool),
+            'name' => ToolNameResolver::resolve($tool),
             'description' => (string) $tool->description(),
             'input_schema' => $inputSchema,
         ];

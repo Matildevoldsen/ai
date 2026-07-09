@@ -15,6 +15,7 @@ use Laravel\Ai\Providers\Tools\ProviderTool;
 use Laravel\Ai\Providers\Tools\WebFetch;
 use Laravel\Ai\Providers\Tools\WebSearch;
 use RuntimeException;
+use Laravel\Ai\Tools\ToolNameResolver;
 
 trait MapsTools
 {
@@ -59,7 +60,7 @@ trait MapsTools
         $schema = $tool->schema(new JsonSchemaTypeFactory);
 
         $definition = [
-            'name' => class_basename($tool),
+            'name' => ToolNameResolver::resolve($tool),
             'description' => (string) $tool->description(),
         ];
 

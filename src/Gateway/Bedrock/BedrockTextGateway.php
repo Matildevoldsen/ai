@@ -35,6 +35,7 @@ use Laravel\Ai\Streaming\Events\ToolCall as ToolCallEvent;
 use Laravel\Ai\Streaming\Events\ToolResult as ToolResultEvent;
 use stdClass;
 use Throwable;
+use Laravel\Ai\Tools\ToolNameResolver;
 
 class BedrockTextGateway implements EmbeddingGateway, TextGateway
 {
@@ -729,7 +730,7 @@ class BedrockTextGateway implements EmbeddingGateway, TextGateway
             ->filter(fn ($tool) => $tool instanceof Tool)
             ->map(fn (Tool $tool) => [
                 'toolSpec' => [
-                    'name' => class_basename($tool),
+                    'name' => ToolNameResolver::resolve($tool),
                     'description' => (string) $tool->description(),
                     'inputSchema' => [
                         'json' => (new ObjectSchema($tool->schema(new JsonSchemaTypeFactory)))->toArray(),
